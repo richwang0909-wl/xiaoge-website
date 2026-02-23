@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XG.L"梦幻"Shele053 半身鱼尾裙 - 晓阁服装设计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', 'Arial', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #ffffff;
+            color: #000;
+            line-height: 1.8;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .nav-back {
+            color: rgba(0, 0, 0, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-back:hover {
+            color: #000;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 5rem 4rem;
+        }
+
+        /* 商品头部 */
+        .product-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .product-series {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            color: rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .product-name {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        /* 设计故事 */
+        .story-section {
+            margin-bottom: 5rem;
+            padding: 3rem 0;
+        }
+
+        .story-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            color: rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .story-content {
+            font-size: 1.1rem;
+            line-height: 2.2;
+            color: rgba(0, 0, 0, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* 图片画廊 - 瀑布流 */
+        .gallery-section {
+            margin-top: 5rem;
+        }
+
+        .gallery-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            color: rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .gallery {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+            filter: brightness(1.05);
+        }
+
+        /* 全屏灯箱 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+            padding: 1rem;
+        }
+
+        .lightbox-nav:hover {
+            opacity: 1;
+        }
+
+        .lightbox-prev {
+            left: 2rem;
+        }
+
+        .lightbox-next {
+            right: 2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .gallery {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .container {
+                padding: 6rem 2rem 2rem;
+            }
+
+            .product-name {
+                font-size: 1.5rem;
+            }
+
+            .story-content {
+                font-size: 1rem;
+                line-height: 2;
+            }
+
+            .gallery {
+                column-count: 1;
+                column-gap: 1rem;
+            }
+
+            .gallery-item {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <a href="index.html" class="nav-logo">XIAOGE</a>
+        <a href="index.html" class="nav-back">← 返回首页</a>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 商品头部 -->
+        <div class="product-header">
+            <div class="product-series">XG.L COLLECTION</div>
+            <h1 class="product-name">"梦幻"Shele053<br>半身鱼尾裙</h1>
+        </div>
+
+        <!-- 设计故事 -->
+        <div class="story-section">
+            <div class="story-label">Design Story</div>
+            <div class="story-content"><p>盖茨比如果还活着，他会继续追寻黛西？明知黛西如此虚荣，却还是不放弃她。是他的完美主义和对她的美好幻想造成这一切？还是所谓美国历史上最会纵乐、最绚丽、最纸醉金迷的时代背景导致？</p><p>盖茨比的幻想太过美妙，远远超过了现实。他以巨大的热情打造了一个🌸梦幻🌸。</p><p>执着坚定的爱是令人动容的，但盖茨比的这种执着坚定最终却显得如此不堪一击和虚无缥缈！</p><p>《百年孤独》里的一句经典：回忆没有归路，春天总是一去不返，最疯狂执着的爱情也终究是过眼云烟。</p><p>鱼尾裙摆如美人鱼般优雅摇曳，每一步都带着梦幻的韵律。半身设计百搭实穿，无论是搭配简约 T 恤还是优雅衬衫，都能展现女性独特的曲线美。</p></div>
+        </div>
+
+        <!-- 图片画廊 -->
+        <div class="gallery-section">
+            <div class="gallery-label">Gallery</div>
+            <div class="gallery" id="gallery">
+                <!-- JavaScript 动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 全屏灯箱 -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#8249;</span>
+        <img src="" alt="" id="lightboxImg">
+        <span class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#8250;</span>
+    </div>
+
+    <script>
+        // 图片列表
+        const images = [
+            'images/products/Shele053_梦幻/01-main.jpg.webp',
+            'images/products/Shele053_梦幻/02.jpg.webp',
+            'images/products/Shele053_梦幻/03.jpg.webp',
+            'images/products/Shele053_梦幻/04.jpg.webp',
+            'images/products/Shele053_梦幻/05.jpg.webp',
+            'images/products/Shele053_梦幻/06.jpg.webp',
+            'images/products/Shele053_梦幻/07.jpg.webp',
+            'images/products/Shele053_梦幻/08.jpg.webp',
+            'images/products/Shele053_梦幻/09.jpg.webp',
+            'images/products/Shele053_梦幻/10.jpg.webp',
+            'images/products/Shele053_梦幻/11.jpg.webp',
+            'images/products/Shele053_梦幻/12.jpg.webp',
+            'images/products/Shele053_梦幻/13.jpg.webp',
+            'images/products/Shele053_梦幻/14.jpg.webp',
+            'images/products/Shele053_梦幻/15.jpg.webp',
+            'images/products/Shele053_梦幻/16.jpg.webp',
+            'images/products/Shele053_梦幻/17.jpg.webp',
+            'images/products/Shele053_梦幻/18.jpg.webp',
+            'images/products/Shele053_梦幻/19.jpg.webp'
+        ];
+
+        let currentImageIndex = 0;
+
+        // 生成瀑布流画廊
+        const gallery = document.getElementById('gallery');
+        images.forEach((src, index) => {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.innerHTML = `<img src="${src}" alt="梦幻鱼尾裙 ${index + 1}" loading="lazy">`;
+            item.onclick = () => openLightbox(index);
+            gallery.appendChild(item);
+        });
+
+        // 打开灯箱
+        function openLightbox(index) {
+            currentImageIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = images[index];
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭灯箱
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 切换图片
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) currentImageIndex = images.length - 1;
+            if (currentImageIndex >= images.length) currentImageIndex = 0;
+            document.getElementById('lightboxImg').src = images[currentImageIndex];
+        }
+
+        // 键盘控制
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changeImage(-1);
+            if (e.key === 'ArrowRight') changeImage(1);
+        });
+
+        // 点击背景关闭
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晓阁设计 | XIAOGE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', 'Arial', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #ffffff;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-menu a {
+            color: rgba(0, 0, 0, 0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #000;
+        }
+
+        /* 章节通用 */
+        section {
+            padding: 6rem 5rem;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* 首页 */
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-name {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .brand-tagline {
+            font-size: 1rem;
+            color: rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.25em;
+            font-weight: 300;
+            min-width: 280px;
+            text-align: center;
+            transform: translateX(-1em);
+        }
+
+        /* 设计师 */
+        #designer {
+            background: #fff;
+        }
+
+        .designer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .designer-avatar {
+            width: 200px;
+            height: 200px;
+            background: url('images/designer-avatar.webp') center center / 180% no-repeat;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+        }
+
+        .designer-name {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .designer-award {
+            font-size: 0.95rem;
+            color: rgba(0, 0, 0, 0.7);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .designer-style {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .designer-style h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.15em;
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        .style-description {
+            font-size: 0.95rem;
+            color: rgba(0, 0, 0, 0.6);
+            line-height: 2.4;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: justify;
+        }
+
+        .award-badge {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            margin-top: 1rem;
+        }
+
+        /* 作品展示 */
+        #works {
+            background: #fafafa;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(0, 0, 0, 0.3);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: rgba(0, 0, 0, 0.6);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5rem;
+            background: #fafafa;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.1em;
+            line-height: 2;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <div class="nav-logo">XIAOGE</div>
+        <div class="nav-menu">
+            <a href="#home">首页</a>
+            <a href="designer.html">设计师</a>
+            <a href="#works">作品</a>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home">
+        <div class="brand-wrapper">
+            <div class="brand-name">晓阁</div>
+            <div class="brand-tagline">XIAOGE DESIGN</div>
+        </div>
+    </section>
+
+    <!-- 设计师 -->
+    <section id="designer">
+        <h2 class="section-title">设计师</h2>
+        <div class="designer-content">
+            <div class="designer-avatar"></div>
+            <h3 class="designer-name">李戈</h3>
+            
+            <div class="designer-style">
+                <h4>DESIGN PHILOSOPHY</h4>
+                <div class="style-description">
+                    偏爱棉麻与真丝的温柔触感，让每一寸肌肤都能呼吸自然的韵律。灵感在文学与诗词间游走——珂赛特的纯真、思嘉的坚韧、吉娣的优雅，芳甸春晖的诗意、山花烂漫的烂漫，都在针线间悄然绽放。剪裁不拘一格，H 型的文艺、A 型的优雅、中式的含蓄、现代的洒脱，皆为诠释女性的多面之美。每一件衣服都承载着一段记忆、一份情感，或许是献给父母的青春致敬，或许是对友谊的纯白礼赞，又或许是对十年时光的温柔回望。在这个步履匆匆的时代，用服装记录那些值得慢下来的美好瞬间。
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="designer.html" style="color: rgba(0, 0, 0, 0.6); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.1em; border: 1px solid rgba(0, 0, 0, 0.2); padding: 0.8rem 2rem; border-radius: 2px; transition: all 0.3s;">查看更多</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section id="works">
+        <h2 class="section-title">作品</h2>
+        <div class="product-grid">
+            <!-- Shele002 -->
+            <div class="product-card">
+                <a href="Shele002_优雅连衣裙.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele002_优雅连衣裙/01-main.jpg.webp" alt="XG.L 优雅连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"优雅连衣裙"Shele002 连衣裙</h3>
+                        <p class="product-desc">黑天鹅系列之一。舒适的布料带有适当弹性，修身及前短后长的裙型彰显苗条身材。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele003&004 -->
+            <div class="product-card">
+                <a href="Shele003_青春套装.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele003_青春套装/01-main.jpg.webp" alt="XG.L 青春套装" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"青春套装"Shele003&004 针织休闲套装</h3>
+                        <p class="product-desc">青春系列之一。针织上衣的舒适及现代感，小短裤的小小性感及布料弹性给运动带来的灵活感受。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele005 -->
+            <div class="product-card">
+                <a href="Shele005_黑天鹅套装.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele005_黑天鹅套装/01-main.jpg.webp" alt="XG.L 黑天鹅套装" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"黑天鹅套装"Shele005&006 高腰直筒裙套装</h3>
+                        <p class="product-desc">黑天鹅系列之二。上衣的 A 型与直筒裙的修身形成上松下紧的对比却不乏和谐。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele007 -->
+            <div class="product-card">
+                <a href="Shele007_散落四周.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele007_散落四周/01-main.jpg.webp" alt="XG.L 散落四周印花裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"散落四周"Shele007 清新田园风印花裙</h3>
+                        <p class="product-desc">棉麻布料，并带有一定的弹性，让你体验舒适感，简约设计以及甜美的风格。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele008 -->
+            <div class="product-card">
+                <a href="Shele008_飘零.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele008_飘零/01-main.jpg.webp" alt="XG.L 飘零长裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"飘零"Shele008 波西米亚露肩印花长裙</h3>
+                        <p class="product-desc">天丝棉，柔软舒适，活动的颈圈小花边绳可根据个人喜好进行调整变化。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele009 -->
+            <div class="product-card">
+                <a href="Shele009_守护回忆.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele009_守护回忆/01-main.jpg.webp" alt="XG.L 守护回忆衬衫裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"守护回忆"Shele009 衬衫裙</h3>
+                        <p class="product-desc">文艺范衬衫裙，亲肤的棉麻布料，H 型廓形遮掩身材缺点。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele010 -->
+            <div class="product-card">
+                <a href="Shele010_隐形的拥抱.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele010_隐形的拥抱/01-main.jpg.webp" alt="XG.L 隐形的拥抱 T 恤" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"隐形的拥抱"Shele010 休闲 T 恤</h3>
+                        <p class="product-desc">棉布料，并带有一定的弹性，让你体验舒适感，简约设计风格，休闲运动衫。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele011 -->
+            <div class="product-card">
+                <a href="Shele011_晓霞之恬静.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele011_晓霞之恬静/01-main.jpg.webp" alt="XG.L 晓霞之恬静衬衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"晓霞之恬静"Shele011 衬衣</h3>
+                        <p class="product-desc">布料成份：亚麻。如晓霞般恬静美好。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele012 -->
+            <div class="product-card">
+                <a href="Shele012_晓霞之知性.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele012_晓霞之知性/01-main.jpg.webp" alt="XG.L 晓霞之知性阔脚裤" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"晓霞之知性"Shele012 阔脚裤</h3>
+                        <p class="product-desc">布料成份：罗马布 (针织面料)，有弹性。知性优雅。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele013 -->
+            <div class="product-card">
+                <a href="Shele013_晓霞之恬静.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele013_晓霞之恬静/01-main.jpg.webp" alt="XG.L 晓霞之恬静半裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"晓霞之恬静"Shele013 半裙</h3>
+                        <p class="product-desc">罗马布针织面料，有弹性。如晓霞般恬静美好。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele014 -->
+            <div class="product-card">
+                <a href="Shele014_致十年.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele014_致十年/01-main.jpg.webp" alt="XG.L 致十年旗袍小礼服" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"致十年"Shele014 旗袍小礼服</h3>
+                        <p class="product-desc">致敬我们共同的十年。某些细节可根据您的要求进行适当调整。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele015 -->
+            <div class="product-card">
+                <a href="Shele015_友谊的纯白.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele015_友谊的纯白/01-main.jpg.webp" alt="XG.L 友谊的纯白白衬衫" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"友谊的纯白"Shele015 白衬衫</h3>
+                        <p class="product-desc">纯白衬衫，简约优雅。象征纯洁的友谊。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele016 -->
+            <div class="product-card">
+                <a href="Shele016_美丽传说.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele016_美丽传说/01-main.jpg.webp" alt="XG.L 美丽传说西装领衬衫裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"美丽传说"Shele016 西装领衬衫裙</h3>
+                        <p class="product-desc">灵感来自电影《西西里的美丽传说》。西装领设计，优雅知性。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele017 -->
+            <div class="product-card">
+                <a href="Shele017_七里香.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele017_七里香/01-main.jpg.webp" alt="XG.L 七里香上衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"七里香"Shele017 圆领上衣</h3>
+                        <p class="product-desc">娃娃装上衣，面料：天丝棉（天丝棉具有较好的吸湿性和舒适性）。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele018 -->
+            <div class="product-card">
+                <a href="Shele018_忆江楠之江.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele018_忆江楠之江/01-main.jpg.webp" alt="XG.L 忆江楠之江中式上衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"忆江楠之江"Shele018 中式上衣</h3>
+                        <p class="product-desc">丝麻乔琪面料，中式设计。某些细节可根据您的要求进行适当调整。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele019 -->
+            <div class="product-card">
+                <a href="Shele019_忆江楠之楠.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele019_忆江楠之楠/01-main.jpg.webp" alt="XG.L 忆江楠之楠半身长裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"忆江楠之楠"Shele019 半身长裙</h3>
+                        <p class="product-desc">麻面料，天丝棉里料。灵感来自于姐姐。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele020 -->
+            <div class="product-card">
+                <a href="Shele020_晶莹.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele020_晶莹/01-main.jpg.webp" alt="XG.L 晶莹旗袍" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"晶莹"Shele020 旗袍</h3>
+                        <p class="product-desc">丝质面料，优雅旗袍。某些细节可根据您的要求进行适当调整。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele021 -->
+            <div class="product-card">
+                <a href="Shele021_海莲.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele021_海莲/01-main.jpg.webp" alt="XG.L 海莲圆领衫" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"海莲"Shele021 圆领衫</h3>
+                        <p class="product-desc">简约圆领设计。某些细节可根据您的要求进行适当调整。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele022 -->
+            <div class="product-card">
+                <a href="Shele022_弗兰克.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele022_弗兰克/01-main.jpg.webp" alt="XG.L 弗兰克背带裤" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"弗兰克"Shele022 背带裤</h3>
+                        <p class="product-desc">背带可拆卸设计。某些细节可根据您的要求进行适当调整。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele025 -->
+            <div class="product-card">
+                <a href="Shele025_几米阳光.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele025_几米阳光/01-main.jpg.webp" alt="XG.L 几米阳光休闲套装" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"几米阳光"Shele025 休闲套装</h3>
+                        <p class="product-desc">如几米漫画中温暖的阳光，轻松愉悦的休闲套装。上衣 + 裤子套装设计，简约舒适。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele026 -->
+            <div class="product-card">
+                <a href="Shele026_花伴雨.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele026_花伴雨/01-main.jpg.webp" alt="XG.L 花伴雨半裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"花伴雨"Shele026 半裙</h3>
+                        <p class="product-desc">在一个细风吹雨的午后，想到为半裙取名花伴雨。面料：棉 60% 涤 40% 混纺。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele027 -->
+            <div class="product-card">
+                <a href="Shele027_凉.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele027_凉/01-main.jpg.webp" alt="XG.L 凉真丝雪纺连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"凉"Shele027 真丝雪纺连衣裙</h3>
+                        <p class="product-desc">一剪梅 - 李清照。红藕香残玉簟秋，轻解罗裳独上兰舟。面料：100% 印花真丝雪纺。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele028 -->
+            <div class="product-card">
+                <a href="Shele028_圆梦.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele028_圆梦/01-main.jpg.webp" alt="XG.L 圆梦连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"圆梦"Shele028 连衣裙</h3>
+                        <p class="product-desc">梦就是现实中不敢做的事情。假作真时真亦假，无为有处有还无。面料：100% 聚酯纤维。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele029 -->
+            <div class="product-card">
+                <a href="Shele029_九儿.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele029_九儿/01-main.jpg.webp" alt="XG.L 九儿真丝上衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"九儿"Shele029 真丝上衣</h3>
+                        <p class="product-desc">九儿的爱是鲜艳的、洁白的、热烈的。面料：100% 印花真丝。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele032 -->
+            <div class="product-card">
+                <a href="Shele032_芳.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele032_芳/01-main.jpg.webp" alt="XG.L 芳棉麻衬衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"芳"Shele032 棉麻衬衣</h3>
+                        <p class="product-desc">献给也曾年轻过的我的父亲母亲。面料：棉麻。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele033 -->
+            <div class="product-card">
+                <a href="Shele033_华.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele033_华/01-main.jpg.webp" alt="XG.L 华全棉半裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"华"Shele033 全棉半裙</h3>
+                        <p class="product-desc">电影《芳华》让我想起了我的父亲母亲。愿岁月流逝，大家芳华依旧。面料：100% 全棉。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele034 -->
+            <div class="product-card">
+                <a href="Shele034_圆舞曲.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele034_圆舞曲/01-main.jpg.webp" alt="XG.L 圆舞曲阔腿裤" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"圆舞曲"Shele034 阔腿裤</h3>
+                        <p class="product-desc">喜欢沉浸在音乐里翩翩起舞的感觉。面料：醋酸纤维。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele035 -->
+            <div class="product-card">
+                <a href="Shele035_茉莉.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele035_茉莉/01-main.jpg.webp" alt="XG.L 茉莉连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"茉莉"Shele035 连衣裙</h3>
+                        <p class="product-desc">时常计划着要在阳台上养一株茉莉。面料：25% 真丝 75% 亚麻。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele036 -->
+            <div class="product-card">
+                <a href="Shele036_山花烂漫.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele036_山花烂漫/01-main.jpg.webp" alt="XG.L 山花烂漫半身裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"山花烂漫"Shele036 半身裙</h3>
+                        <p class="product-desc">俏也不争春，只把春来报。待到山花烂漫时，她在丛中笑。面料：100% 亚麻。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele030 -->
+            <div class="product-card">
+                <a href="Shele030_列文.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele030_列文/01-main.jpg.webp" alt="XG.L 列文风衣外套" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"列文"Shele030 风衣外套</h3>
+                        <p class="product-desc">经典风衣廓形，剪裁利落大方。春秋必备外套，防风保暖兼具时尚感。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele039 -->
+            <div class="product-card">
+                <a href="Shele039_夜曲.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele039_夜曲/01-main.jpg.webp" alt="XG.L 夜曲针织休闲外套" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"夜曲"Shele039 针织休闲外套</h3>
+                        <p class="product-desc">柔软针织面料，休闲版型舒适自在。如夜曲般温柔优雅，适合日常穿搭。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele040 -->
+            <div class="product-card">
+                <a href="Shele040_吉娣.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele040_吉娣/01-main.jpg.webp" alt="XG.L 吉娣铅笔裤" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"吉娣"Shele040 铅笔裤</h3>
+                        <p class="product-desc">经典铅笔裤型，修身显瘦。优质面料弹性舒适，百搭实穿，展现女性干练气质。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele042 -->
+            <div class="product-card">
+                <a href="Shele042_誓言.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele042_誓言/01-main.jpg.webp" alt="XG.L 誓言中式棉麻上衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"誓言"Shele042 中式棉麻上衣</h3>
+                        <p class="product-desc">中式立领设计，棉麻面料亲肤舒适。简约剪裁中蕴含东方美学，诠释优雅的承诺。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele043 -->
+            <div class="product-card">
+                <a href="Shele043_夏天的风.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele043_夏天的风/01-main.jpg.webp" alt="XG.L 夏天的风天丝锦麻印花连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"夏天的风"Shele043 天丝锦麻印花连衣裙</h3>
+                        <p class="product-desc">天丝锦麻面料清爽透气，印花图案如夏日微风般清新。穿着它，感受夏日的轻盈与自在。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele045 -->
+            <div class="product-card">
+                <a href="Shele045_芳甸.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele045_芳甸/01-main.jpg.webp" alt="XG.L 芳甸印花真丝连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"芳甸"Shele045 印花真丝连衣裙</h3>
+                        <p class="product-desc">"芳甸"取自诗句"芳甸满春晖"。印花真丝面料，图案如春日繁花，展现女性温婉气质。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele047 -->
+            <div class="product-card">
+                <a href="Shele047_思嘉.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele047_思嘉/01-main.jpg.webp" alt="XG.L 思嘉印花真丝半身大摆裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"思嘉"Shele047 印花真丝半身大摆裙</h3>
+                        <p class="product-desc">印花真丝面料柔滑垂坠，大摆裙摆飘逸灵动。灵感来自经典文学中的优雅女性形象。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele048 -->
+            <div class="product-card">
+                <a href="Shele048_飘.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele048_飘/01-main.jpg.webp" alt="XG.L 飘丝麻一字领连肩袖上衣" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"飘"Shele048 丝麻一字领连肩袖上衣</h3>
+                        <p class="product-desc">丝麻面料轻盈透气，一字领设计优雅大方。连肩袖剪裁流畅自然，如风般飘逸。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele049 -->
+            <div class="product-card">
+                <a href="Shele049_花海.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele049_花海/01-main.jpg.webp" alt="XG.L 花海蕾丝连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"花海"Shele049 蕾丝连衣裙</h3>
+                        <p class="product-desc">精致蕾丝面料，细腻花纹如花朵般绽放。这条连衣裙将女性柔美与优雅完美融合，仿佛置身于春日花海之中。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele050 -->
+            <div class="product-card">
+                <a href="Shele050_简单.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele050_简单/01-main.jpg.webp" alt="XG.L 简单真丝顺纡绣花连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"简单"Shele050 真丝顺纡绣花连衣裙</h3>
+                        <p class="product-desc">简单，是一种生活态度，也是一种美学追求。真丝顺纡面料柔滑垂坠，绣花点缀增添精致细节。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele051 -->
+            <div class="product-card">
+                <a href="Shele051_TomJerry.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele051_TomJerry/01-main.jpg.webp" alt="XG.L Tom & Jerry 休闲西装套装" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"Tom & Jerry"Shele051 休闲西装套装</h3>
+                        <p class="product-desc">每晚 7:00~8:00，当优雅知性的女主播穿着西装出现时，都会让我心有所想。何不为自己为大家也制做出一套休闲风的西装套装，展示出女人既可以睿智也可以可爱的一面！那我们就称套装为🌸可爱的 Tom 和睿智的 Jerry🌸吧。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele052 -->
+            <div class="product-card">
+                <a href="Shele052_珂赛特.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele052_珂赛特/01-main.jpg.webp" alt="XG.L 珂赛特全棉碎花连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"珂赛特"Shele052 全棉碎花连衣裙</h3>
+                        <p class="product-desc">《悲惨世界》中的珂赛特，经历了苦难却依然保持纯真与善良。这条全棉碎花连衣裙，献给每一个在平凡生活中依然心怀美好的你。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele053 -->
+            <div class="product-card">
+                <a href="Shele053_梦幻.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele053_梦幻/01-main.jpg.webp" alt="XG.L 梦幻半身鱼尾裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"梦幻"Shele053 半身鱼尾裙</h3>
+                        <p class="product-desc">鱼尾裙摆如美人鱼般优雅摇曳，每一步都带着梦幻的韵律。半身设计百搭实穿，展现女性独特的曲线美。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele054 -->
+            <div class="product-card">
+                <a href="Shele054_雪柳花.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele054_雪柳花/01-main.jpg.webp" alt="XG.L 雪柳花真丝提花连体裤" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"雪柳花"Shele054 真丝提花连体裤</h3>
+                        <p class="product-desc">娟秀小巧的白色小花像雪花儿似的隐隐约约出没在枝干中，整束雪柳似成熟舞者的曼妙舞姿，优雅柔美又不失刚毅。</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele055 -->
+            <div class="product-card">
+                <a href="Shele055_迷迭香.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele055_迷迭香/01-main.jpg.webp" alt="XG.L 迷迭香真丝提花连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"迷迭香"Shele055 真丝提花连衣裙</h3>
+                        <p class="product-desc">🌸迷迭香🌸是一种常绿草本植物，它有柠檬松的味道和芬芳的香气。提到迷迭香，我会想起一只优雅的猫，还会想起你的舞蹈，你的微笑，你的甜甜的味道……</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Shele058 -->
+            <div class="product-card">
+                <a href="Shele058_浪花.html" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <img src="images/products/Shele058_浪花/01-main.jpg.webp" alt="XG.L 浪花碎花连衣裙" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">XG.L"浪花"Shele058 碎花连衣裙</h3>
+                        <p class="product-desc">灵感来自浪花的轻盈与自由，碎花图案如浪花般在裙摆上绽放。采用优质面料，剪裁合体，展现女性优雅曲线。</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">
+            晓阁设计 © 2026<br>
+            所在地：深圳
+        </p>
+    </footer>
+</body>
+</html>
